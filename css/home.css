@@ -128,3 +128,7 @@ html{color-scheme:dark;scrollbar-color:#34506E var(--bg)}
 /* no sideways scrolling: clip the 3D carousel and animated band */
 html,body{overflow-x:clip}#spaces{overflow-x:clip}.hero{overflow:clip}.band,.wm{overflow:hidden}
 .hero h1{max-width:17ch}
+/* v7: articles, legal, membership */
+.prose{max-width:780px;margin-inline:auto}.prose h2{font-size:clamp(1.5rem,3vw,2rem);margin-top:2.4rem}.prose h3{margin-top:1.8rem}.prose p,.prose li{color:var(--mut)}.prose b{color:#fff}.prose a{color:var(--cy)}.prose .lst{margin-bottom:1rem}.prose .faq{margin:1rem 0}
+.tw{overflow-x:auto}.tbl{width:100%;border-collapse:collapse;margin:1.2rem 0;min-width:420px}.tbl th,.tbl td{padding:.7rem .8rem;border-bottom:1px solid var(--line);text-align:left;font-size:.95rem;vertical-align:top}.tbl th{color:#fff}.tbl td{color:var(--mut)}
+.plan s{opacity:.55;margin-left:.3rem}.plan span{color:var(--mut)}[hidden]{display:none!important}

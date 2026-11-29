@@ -23,3 +23,9 @@ if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion:red
   const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }), { threshold: .12 });
   $$(".reveal").forEach(el => io.observe(el));
 } else $$(".reveal").forEach(el => el.classList.add("in"));
+
+/* Membership page: monthly / yearly toggle */
+$$("[data-bill-btn]").forEach(b => b.addEventListener("click", () => {
+  $$("[data-bill-btn]").forEach(x => x.setAttribute("aria-pressed", x === b));
+  $$("[data-bill]").forEach(g => g.hidden = g.dataset.bill !== b.dataset.billBtn);
+}));
