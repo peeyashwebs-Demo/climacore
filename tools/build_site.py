@@ -28,20 +28,25 @@ SV = {  # slug: (title, picture, short, lead)
 NAV = [("about", "About"), ("services", "Services"), ("services/ac-financing", "Financing"), ("membership", "Cool Club"), ("resources", "Resources"), ("faq", "FAQs"), ("contact", "Contact")]
 def head(title, desc, r, noindex=False):
     return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>{title}</title><meta name="description" content="{desc}">'
-      f'{"<meta name=robots content=noindex>" if noindex else ""}<meta property="og:title" content="{title}"><meta name="theme-color" content="#06101C">'
+      f'{"<meta name=robots content=noindex>" if noindex else ""}<meta property="og:title" content="{title}"><meta name="theme-color" content="#06101C"><link rel="icon" type="image/png" href="{r}assets/images/favicon.png"><link rel="apple-touch-icon" href="{r}assets/images/apple-touch-icon.png">'
       f'<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
       f'<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700&display=swap"><link rel="stylesheet" href="{r}css/home.css"></head>')
-LG = lambda r: f'<a class="logo" href="{r}index.html" aria-label="{N} home"><img class="logo-img" src="{LOGO}" alt="{N}" height="34"></a>'
+LG = lambda r: f'<a class="logo" href="{r}index.html" aria-label="{N} home"><img class="logo-img" src="{r}assets/images/logo.png" alt="{N} Air Conditioning &amp; Refrigeration" width="130" height="42"></a>'
+SUB_S = [("services/ac-repair.html", "AC Repair"), ("services/emergency-ac-repair.html", "24/7 Emergency AC Repair"), ("services/ac-installation.html", "AC Installation &amp; Replacement"), ("services/ac-financing.html", "AC Financing"), ("services/air-duct-cleaning.html", "Air Duct Cleaning"), ("services/ac-tune-up.html", "AC Tune-Up"), ("services/maintenance-plans.html", "Maintenance Plans")]
+SUB_R = [("resources.html", "News &amp; Blogs"), ("faq.html", "FAQs | Heating &amp; Cooling in Florida"), ("calculator.html", "AC Replacement Cost Calculator")]
 def nav(r, cur):
-    li = "".join(f'<li><a href="{r}{k}.html"{" aria-current=page" if k == cur else ""}>{v}</a></li>' for k, v in NAV)
-    return (f'<a class="skip" href="#main">Skip to content</a><header class="nav">{LG(r)}<button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>{ext(BOOK, "Book Service")}'
-      f'<ul id="menu">{li}<li><a data-call href="tel:{TEL}">Call {PH}</a></li></ul></header>')
+    cc = lambda k: ' aria-current="page"' if cur == k else ""
+    subs = lambda xs: "".join(f'<li><a href="{r}{h}">{t}</a></li>' for h, t in xs)
+    dd = lambda label, xs, on: f'<li class="dd"><button class="dd-btn" aria-expanded="false" aria-haspopup="true"{" data-on=1" if on else ""}>{label}<i class="car" aria-hidden="true"></i></button><ul class="sub">{subs(xs)}</ul></li>'
+    items = (f'<li><a href="{r}about.html"{cc("about")}>About Us</a></li>' + dd("Services", SUB_S, cur == "services") + dd("Resources", SUB_R, cur in ("resources", "faq"))
+             + f'<li><a href="{r}contact.html"{cc("contact")}>Contact</a></li><li><a class="hl" href="{r}services/ac-financing.html">CoolNow™</a></li><li class="mcall"><a data-call href="tel:{TEL}">Call {PH}</a></li>')
+    return (f'<a class="skip" href="#main">Skip to content</a><header class="nav">{LG(r)}<button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>{ext(BOOK, "Book Service")}<ul id="menu" class="mn">{items}</ul></header>')
 def foot(r):
     return (f'<footer><div class="wrap g"><div>{LG(r)}<p style="margin-top:1rem">{N} offers $0 down HVAC financing with next-day installation in Florida. Instant approval &amp; zero hassle. Stay cool, the smart way.</p><p><a href="{FB}" target="_blank" rel="noopener">Facebook</a> · <a href="{IG}" target="_blank" rel="noopener">Instagram</a></p></div>'
       f'<div><h3>Services</h3><ul>' + "".join(f'<li><a href="{r}services/{k}.html">{v[0]}</a></li>' for k, v in list(SV.items())[:5]) + '</ul></div>'
       f'<div><h3>Company</h3><ul><li><a href="{r}about.html">About</a></li><li><a href="{r}resources.html">Resources</a></li><li><a href="{r}faq.html">FAQs</a></li><li><a href="{r}membership.html">Cool Club</a></li><li><a href="{r}calculator.html">Cost calculator</a></li><li><a href="{r}contact.html">Contact</a></li><li><a href="{r}terms.html">Terms &amp; Conditions</a></li><li><a href="{r}privacy.html">Privacy Policy</a></li></ul></div>'
       f'<div><h3>Headquarters</h3><ul><li>{ADDR}</li><li><a data-call href="tel:{TEL}">{PH}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li></ul></div></div>'
-      f'<div class="wrap" style="margin-top:2rem;font-size:.85rem">© <span data-year></span> {N}. {LIC}</div><div class="wrap wm" aria-hidden="true">✻ {N}</div></footer>'
+      f'<div class="wrap" style="margin-top:2rem;font-size:.85rem">© <span data-year></span> {N}. {LIC}</div><div class="wrap wm" aria-hidden="true">CLIMA<em>CORE</em></div></footer>'
       f'<div class="bar"><a class="btn btn-p" data-call href="tel:{TEL}">Call</a>{ext(BOOK, "Book online", "btn btn-g")}</div>')
 def page(path, title, desc, h1, lead, body, cur="", pic=None, noindex=False):
     r = "../" * path.count("/")
@@ -109,7 +114,7 @@ slides = [("ac-repair", 0), ("emergency-ac-repair", 1), ("ac-installation", 2), 
 cards_h = "".join(f'<div class="sl" role="group" aria-label="{SV[k][0]}" data-href="services/{k}.html"><img src="assets/images/{SV[k][1]}.svg" alt="" loading="lazy"><h3>{SV[k][0]}</h3></div>' for k, _ in slides)
 cty = "".join(f"<option>{c}</option>" for c in COUNTIES); ctyt = "".join(f"<div>{c}</div>" for c in COUNTIES); br = "".join(f"<div>{b}</div>" for b in BRANDS)
 rv = "".join(f'<figure><div><blockquote>“{q}”</blockquote><p style="margin-top:1rem"><b style="color:#fff">{n}</b> · customer review, as published on climacoreair.com</p></div></figure>' for n, q in REV)
-mq = "".join(f"<span>✻ {N}</span>" for _ in range(6))
+mq = "".join("<span>CLIMA<em>CORE</em></span>" for _ in range(6))
 price = lambda t, p, d: f'<div class="plan"><h3>{t}</h3><p style="margin:0"><b style="color:#fff;font:700 1.9rem var(--fh)">{p}</b></p><p style="margin:0">{d}</p></div>'
 html = (head(f"{N} | AC Repair, Installation &amp; Financing in Central Florida", "Florida’s no-BS HVAC experts. Fast AC repair, installation, and financing. Serving homes and businesses across Florida. 24/7 emergency service.", "") +
 f'''<body>{nav("", "")}<main id="main"><span id="top"></span>

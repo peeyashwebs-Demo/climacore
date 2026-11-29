@@ -6,21 +6,21 @@ def svg(w, h, body, c1="#12395a", c2="#06101C", bg=True):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" preserveAspectRatio="xMidYMid slice"><defs>'
       '<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">'f'<stop offset="0" stop-color="{c1}"/><stop offset="1" stop-color="{c2}"/></linearGradient>'
       '<linearGradient id="wh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7F9FC"/><stop offset="1" stop-color="#BFCBD8"/></linearGradient>'
-      '<radialGradient id="gl"><stop offset="0" stop-color="#38C6D8" stop-opacity=".6"/><stop offset="1" stop-color="#38C6D8" stop-opacity="0"/></radialGradient>'
+      '<radialGradient id="gl"><stop offset="0" stop-color="#00AAFF" stop-opacity=".6"/><stop offset="1" stop-color="#00AAFF" stop-opacity="0"/></radialGradient>'
       '<radialGradient id="sun"><stop offset="0" stop-color="#F5B04C" stop-opacity=".9"/><stop offset="1" stop-color="#F5B04C" stop-opacity="0"/></radialGradient></defs>'
       + (f'<rect width="{w}" height="{h}" fill="url(#bg)"/>' if bg else "") + body + "</svg>")
 R = lambda x, y, w, h, f, rx=0, o=1: f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{f}" opacity="{o}"/>'
 C = lambda x, y, r, f, o=1: f'<circle cx="{x}" cy="{y}" r="{r}" fill="{f}" opacity="{o}"/>'
 F = lambda d, f, o=1: f'<path d="{d}" fill="{f}" opacity="{o}"/>'
 L = lambda d, s, sw=3, o=1: f'<path d="{d}" fill="none" stroke="{s}" stroke-width="{sw}" opacity="{o}" stroke-linecap="round" stroke-linejoin="round"/>'
-T = lambda x, y, t, sz, f="#38C6D8", a="middle": f'<text x="{x}" y="{y}" font-family="Arial,Helvetica,sans-serif" font-size="{sz}" font-weight="700" fill="{f}" text-anchor="{a}">{t}</text>'
+T = lambda x, y, t, sz, f="#00AAFF", a="middle": f'<text x="{x}" y="{y}" font-family="Arial,Helvetica,sans-serif" font-size="{sz}" font-weight="700" fill="{f}" text-anchor="{a}">{t}</text>'
 def ac(x, y, w, t="24°"):
     h = w * .3
     return R(x, y, w, h, "url(#wh)", h * .2) + R(x + w * .06, y + h * .76, w * .88, h * .09, "#8d9db0", h * .05) + R(x + w * .37, y + h * .18, w * .26, h * .32, "#08121e", h * .07) + T(x + w / 2, y + h * .42, t, h * .21)
-def cool(x, y, w, n=7, c="#38C6D8"):
+def cool(x, y, w, n=7, c="#00AAFF"):
     return "".join(L(f"M{x + w * i / n:.0f} {y} q {18 * (-1) ** i} 45 0 90 t 0 90", c, 3, .3) for i in range(n + 1))
 def fan(x, y, r):
-    return C(x, y, r, "#16283C") + C(x, y, r * .92, "#0B1726") + "".join(f'<rect x="{x}" y="{y - r * .13}" width="{r * .82}" height="{r * .26}" rx="{r * .12}" fill="#9FB0C3" transform="rotate({a} {x} {y})"/>' for a in range(0, 360, 72)) + C(x, y, r * .16, "#38C6D8")
+    return C(x, y, r, "#16283C") + C(x, y, r * .92, "#0B1726") + "".join(f'<rect x="{x}" y="{y - r * .13}" width="{r * .82}" height="{r * .26}" rx="{r * .12}" fill="#9FB0C3" transform="rotate({a} {x} {y})"/>' for a in range(0, 360, 72)) + C(x, y, r * .16, "#00AAFF")
 def person(x, y, s=1, shirt="#1F6FB2", hat="#F5B04C", skin="#D9A07A", arm=(40, -120), flip=False):
     g = f'<g transform="translate({x},{y}) scale({-s if flip else s},{s})">'
     g += R(-22, -72, 17, 72, "#16283C", 6) + R(5, -72, 17, 72, "#16283C", 6) + R(-30, -152, 60, 90, shirt, 16)
@@ -46,7 +46,7 @@ b += "".join(R(1036 + i * 52, 454 - (60 + (i * 37) % 150), 40, 60 + (i * 37) % 1
 b += R(0, 520, 1600, 180, "#071524") + R(120, 430, 420, 110, "#12304C", 30) + R(100, 400, 70, 140, "#173a5c", 28) + R(500, 400, 70, 140, "#173a5c", 28) + R(150, 380, 360, 80, "#194266", 30)
 b += R(700, 220, 6, 320, "#2a4a68") + F("M660 230 L746 230 L726 180 L680 180 Z", "#F5B04C", .85) + C(700, 190, 140, "url(#sun)", .35)
 b += R(1280, 480, 50, 60, "#0f2a43", 6) + "".join(F(f"M1305 480 Q{1305 + dx} 420 1305 {380 - k * 12}", "#1d6b5b", .9) for k, dx in enumerate([-60, -30, 0, 30, 60]))
-b += R(240, 130, 250, 160, "#0E263D", 6, .8) + R(256, 146, 218, 128, "#14385a", 4, .8) + L("M280 250 L340 200 L390 230 L450 170", "#38C6D8", 3, .7)
+b += R(240, 130, 250, 160, "#0E263D", 6, .8) + R(256, 146, 218, 128, "#14385a", 4, .8) + L("M280 250 L340 200 L390 230 L450 170", "#00AAFF", 3, .7)
 w("hero-room", svg(1600, 700, b, bg=False))
 
 # ---------- service cards (800x500) ----------
@@ -66,13 +66,13 @@ for cx, col in ((260, "#1688E8"), (540, "#E5484D")):
 b += R(380, 330, 40, 60, "#F5B04C", 6) + L("M260 386 C260 460 150 440 120 500", "#1688E8", 12) + L("M540 386 C540 460 650 440 680 500", "#E5484D", 12) + L("M400 390 C400 450 400 470 400 500", "#9FB0C3", 12)
 w("svc-refrigerant", svg(800, 500, b, "#10304e", "#06101C"))
 b = R(0, 440, 800, 60, "#0A1B2D") + R(80, 80, 230, 230, "url(#wh)", 28) + R(110, 110, 170, 110, "#08121e", 16) + T(195, 190, "74°", 64) + C(195, 262, 22, "#C3CFDC") + C(195, 262, 14, "#8d9db0") + F("M0 0", "#000")
-b += R(380, 130, 360, 220, "#16283C", 12) + R(396, 146, 328, 180, "#08121e", 6) + L("M416 300 L470 250 L520 280 L580 200 L640 235 L700 170", "#38C6D8", 5) + R(350, 350, 420, 18, "#C3CFDC", 8) + C(560, 160, 8, "#F5B04C")
+b += R(380, 130, 360, 220, "#16283C", 12) + R(396, 146, 328, 180, "#08121e", 6) + L("M416 300 L470 250 L520 280 L580 200 L640 235 L700 170", "#00AAFF", 5) + R(350, 350, 420, 18, "#C3CFDC", 8) + C(560, 160, 8, "#F5B04C")
 b += cool(70, 330, 250, 6) + C(195, 195, 190, "url(#gl)", .35)
 w("svc-diagnosis", svg(800, 500, b))
 
 # ---------- project cards (800x500) ----------
 b = R(0, 400, 800, 100, "#0A1B2D") + R(80, 140, 640, 260, "#12304C", 6) + "".join(R(80 + i * 64, 140, 64, 54, "#E8EEF5" if i % 2 else "#1688E8") for i in range(10)) + R(130, 230, 250, 170, "#0B1A2A") + R(135, 235, 240, 160, "#1B4C77", 4, .8) + R(430, 230, 90, 170, "#0B1A2A") + R(450, 250, 60, 60, "#F5B04C", 4, .8)
-b += R(560, 250, 130, 80, "#F5F8FC", 6) + fan(625, 290, 28) + R(300, 96, 200, 36, "#38C6D8", 6) + T(400, 122, "STORE", 24, "#06101C") + cool(120, 200, 240, 5)
+b += R(560, 250, 130, 80, "#F5F8FC", 6) + fan(625, 290, 28) + R(300, 96, 200, 36, "#00AAFF", 6) + T(400, 122, "STORE", 24, "#06101C") + cool(120, 200, 240, 5)
 w("proj-store", svg(800, 500, b, "#173f66", "#071524"))
 b = R(0, 410, 800, 90, "#0A1B2D") + R(200, 190, 330, 220, "#E8EEF5", 4) + F("M170 195 L365 70 L560 195Z", "#2a4a68") + "".join(R(x, y, 70, 60, "#F5B04C", 3, .9) for x, y in ((230, 230), (440, 230), (230, 320), (440, 320))) + R(335, 310, 60, 100, "#16283C", 3)
 b += R(580, 330, 130, 80, "#F5F8FC", 8) + fan(645, 370, 30) + C(645, 370, 120, "url(#gl)", .5) + C(90, 100, 70, "url(#sun)", .5)
@@ -83,7 +83,7 @@ w("proj-office", svg(800, 500, b, "#14385a", "#071524"))
 b = R(0, 440, 800, 60, "#0A1B2D")
 for i in range(4):
     x = 60 + i * 180
-    b += R(x, 70, 140, 370, "#0E1D2E", 6) + "".join(R(x + 12, 86 + j * 44, 116, 34, "#16283C", 4) + C(x + 28, 103 + j * 44, 4, "#38C6D8" if (i + j) % 3 else "#F5B04C") + R(x + 70, 98 + j * 44, 48, 10, "#2a4a68", 2) for j in range(8))
+    b += R(x, 70, 140, 370, "#0E1D2E", 6) + "".join(R(x + 12, 86 + j * 44, 116, 34, "#16283C", 4) + C(x + 28, 103 + j * 44, 4, "#00AAFF" if (i + j) % 3 else "#F5B04C") + R(x + 70, 98 + j * 44, 48, 10, "#2a4a68", 2) for j in range(8))
 b += cool(60, 40, 700, 12) + C(400, 450, 360, "url(#gl)", .25)
 w("proj-server", svg(800, 500, b, "#0c2038", "#050d17"))
 b = C(660, 110, 150, "url(#sun)") + C(660, 110, 58, "#F5B04C") + R(0, 410, 800, 90, "#0A1B2D") + R(130, 210, 310, 200, "#E8EEF5", 4) + F("M100 215 L285 90 L470 215Z", "#2a4a68") + R(150, 250, 90, 70, "#F5B04C", 3) + R(330, 250, 90, 70, "#F5B04C", 3) + R(240, 330, 50, 80, "#16283C", 3)
@@ -91,11 +91,11 @@ b += R(500, 330, 140, 80, "#F5F8FC", 8) + fan(570, 370, 32) + C(570, 370, 120, "
 w("proj-heat", svg(800, 500, b, "#5a3a22", "#1a1020"))
 
 # ---------- blog (800x500) ----------
-b = R(250, 60, 300, 300, "url(#wh)", 150) + C(400, 210, 118, "#0B1726") + T(400, 232, "72°", 72) + L("M310 270 A 100 100 0 0 0 490 270", "#38C6D8", 6) + R(0, 430, 800, 70, "#0A1B2D") + C(400, 210, 250, "url(#gl)", .3)
+b = R(250, 60, 300, 300, "url(#wh)", 150) + C(400, 210, 118, "#0B1726") + T(400, 232, "72°", 72) + L("M310 270 A 100 100 0 0 0 490 270", "#00AAFF", 6) + R(0, 430, 800, 70, "#0A1B2D") + C(400, 210, 250, "url(#gl)", .3)
 w("blog-thermostat", svg(800, 500, b))
 b = R(0, 430, 800, 70, "#0A1B2D") + R(200, 90, 400, 300, "#9FB0C3", 10) + R(222, 112, 356, 256, "#E8EEF5", 4) + L("".join(f"M{222 + i * 22} 112 L{233 + i * 22} 368 L{244 + i * 22} 112 " for i in range(16)), "#8d9db0", 2) + cool(180, 40, 440, 8)
 w("blog-filter", svg(800, 500, b))
-b = R(0, 430, 800, 70, "#0A1B2D") + R(60, 190, 460, 90, "url(#wh)", 12) + R(500, 190, 90, 240, "url(#wh)", 12) + "".join(R(90 + i * 90, 186, 8, 98, "#8d9db0") for i in range(5)) + R(520, 120, 150, 40, "#8d9db0", 8) + R(560, 150, 70, 50, "#8d9db0") + cool(520, 160, 150, 3) + R(40, 200, 24, 70, "#38C6D8", 6)
+b = R(0, 430, 800, 70, "#0A1B2D") + R(60, 190, 460, 90, "url(#wh)", 12) + R(500, 190, 90, 240, "url(#wh)", 12) + "".join(R(90 + i * 90, 186, 8, 98, "#8d9db0") for i in range(5)) + R(520, 120, 150, 40, "#8d9db0", 8) + R(560, 150, 70, 50, "#8d9db0") + cool(520, 160, 150, 3) + R(40, 200, 24, 70, "#00AAFF", 6)
 w("blog-ducts", svg(800, 500, b))
 
 # ---------- portraits (400x500) ----------
@@ -110,7 +110,7 @@ def avatar(name, skin, hair, style, shirt, bg, glasses=False, beard=False, tie=F
     b += C(168, 228, 6, "#1a1a1a") + C(232, 228, 6, "#1a1a1a") + L("M150 208 Q168 200 186 208", hair, 5) + L("M214 208 Q232 200 250 208", hair, 5) + L("M172 280 Q200 298 228 280", "#7a3b3b" if not beard else "#2a1a1a", 5)
     if glasses: b += f'<circle cx="168" cy="228" r="22" fill="none" stroke="#0B1726" stroke-width="4"/><circle cx="232" cy="228" r="22" fill="none" stroke="#0B1726" stroke-width="4"/>' + L("M190 228 L210 228", "#0B1726", 4)
     b += F("M165 362 L200 412 L235 362Z", "#E8EEF5") if not tie else F("M180 362 L200 372 L220 362 L214 500 L186 500Z", "#1688E8") + F("M165 362 L200 400 L235 362 L200 376Z", "#F7F9FC")
-    if not tie: b += C(290, 440, 14, "#38C6D8")
+    if not tie: b += C(290, 440, 14, "#00AAFF")
     w(name, svg(400, 500, b, *bg))
 A = [("t-1", SK[0], "#4a4a4a", "short", "#101f33", ("#2a5a85", "#0c2238"), True, False), ("t-2", SK[1], "#1a1a1a", "short", "#101f33", ("#256178", "#0b2230"), False, True),
      ("t-3", SK[3], "#0d0d0d", "curly", "#101f33", ("#3a4a85", "#0c1630"), False, False), ("t-4", SK[2], "#2b1a10", "buzz", "#101f33", ("#2a6a6a", "#0b2226"), False, True),
@@ -122,7 +122,7 @@ print("images:", len(os.listdir(O)))
 
 # ---- extra Climacore service illustrations ----
 b = C(640, 90, 50, "#E8EEF5", .9) + R(0, 420, 800, 80, "#07101c") + R(120, 200, 300, 220, "#16283C", 4) + F("M90 205 L270 90 L450 205Z", "#0f2740") + R(170, 250, 80, 70, "#F5B04C", 3, .9) + R(300, 250, 80, 70, "#1B3A58", 3)
-b += R(500, 320, 150, 100, "#F5F8FC", 8) + fan(575, 370, 36) + F("M575 190 L640 300 L510 300Z", "#E5484D") + T(575, 275, "!", 70, "#fff") + R(676, 330, 60, 90, "#16283C", 10) + R(684, 340, 44, 60, "#38C6D8", 4) + C(706, 412, 5, "#9FB0C3")
+b += R(500, 320, 150, 100, "#F5F8FC", 8) + fan(575, 370, 36) + F("M575 190 L640 300 L510 300Z", "#E5484D") + T(575, 275, "!", 70, "#fff") + R(676, 330, 60, 90, "#16283C", 10) + R(684, 340, 44, 60, "#00AAFF", 4) + C(706, 412, 5, "#9FB0C3")
 w("svc-emergency", svg(800, 500, b, "#0a1d33", "#04080f"))
 b = R(0, 430, 800, 70, "#0A1B2D") + R(120, 150, 300, 280, "#E8EEF5", 4) + F("M90 155 L270 40 L450 155Z", "#2a4a68") + R(170, 210, 80, 70, "#F5B04C", 3) + R(300, 210, 80, 70, "#F5B04C", 3) + R(230, 330, 60, 100, "#16283C", 3)
 b += R(500, 170, 220, 210, "url(#wh)", 24) + T(610, 262, "$0", 84, "#0B6BCB") + T(610, 316, "down", 38, "#16283C") + "".join(C(560 + i * 44, 350, 14, "#F5B04C") for i in range(3)) + C(610, 170, 12, "#8d9db0")
