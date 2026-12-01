@@ -6,3 +6,7 @@ Static site (HTML/CSS/JS). Open `index.html` to preview, or deploy the folder (V
 - Edit copy or company details in `tools/build_site.py`, then run `python3 tools/build_site.py` to regenerate all pages. Phone number also lives in `js/main.js` (`SITE`).
 - Logo and blog/van photos load from climacoreair.com; if unreachable they fall back to a text wordmark / local illustrations. For reliability, save the logo and photos into `assets/` and point the build script at them.
 - Illustrations in `assets/images/` are generic vector art (`tools/make_images.py`); replace with real project photos when available.
+
+## Mobile testing
+Tested in emulated phones (320, 360, 375, 390, 412, 430 px wide, touch enabled): no horizontal overflow on any of the 21 pages, tap targets at least 28px (arrows and buttons 44px+), real touch swipes on the carousel. Do not hide overflow on `html`/`body` to "fix" sideways scrolling; it masks the problem on phones. Fix the element that causes it (the 3D carousel is clipped by `#spaces{overflow:hidden}`).
+The site uses relative links, so it works on GitHub Pages (including project sub-folders) and on Vercel.

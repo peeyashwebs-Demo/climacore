@@ -25,9 +25,9 @@ const sls = $$(".sl"), dots = $("#dots"); let cur = 0;
 dots.innerHTML = sls.map((_, i) => `<button aria-label="Show slide ${i + 1}"></button>`).join("");
 const titles = sls.map(s => $("h3", s).textContent);
 function cf() { const N = sls.length;
-  sls.forEach((s, i) => { let d = i - cur; if (d > N / 2) d -= N; if (d < -N / 2) d += N; const a = Math.abs(d);
-    s.style.transform = `translateX(${d * 58}%) translateZ(${-a * 140}px) rotateY(${d * -26}deg) scale(${d ? .88 : 1})`;
-    s.style.opacity = a > 2 ? 0 : 1 - a * .25; s.style.zIndex = 10 - a; s.style.pointerEvents = a > 2 ? "none" : "auto"; s.setAttribute("aria-hidden", d !== 0); });
+  sls.forEach((s, i) => { let d = i - cur; if (d > N / 2) d -= N; if (d < -N / 2) d += N; const a = Math.abs(d), lim = innerWidth < 700 ? 1 : 2;
+    s.style.transform = `translateX(${d * (innerWidth < 700 ? 56 : 58)}%) translateZ(${-a * 140}px) rotateY(${d * -26}deg) scale(${d ? .88 : 1})`;
+    s.style.opacity = a > lim ? 0 : 1 - a * .3; s.style.zIndex = 10 - a; s.style.pointerEvents = a > lim ? "none" : "auto"; s.setAttribute("aria-hidden", d !== 0); });
   $$("button", dots).forEach((b, i) => b.setAttribute("aria-current", i === cur)); $("#cfcap").textContent = titles[cur]; $("#cflink").href = sls[cur].dataset.href; }
 const go = i => { cur = (i + sls.length) % sls.length; cf(); };
 $("#prev").onclick = () => go(cur - 1); $("#next").onclick = () => go(cur + 1);
@@ -50,3 +50,5 @@ const rs = $$(".rv figure"), rp = $("#rp"); let ri = 0;
 rp.innerHTML = rs.map((_, k) => `<button aria-label="Review ${k + 1}">${k + 1}</button>`).join("");
 const showR = i => { ri = (i + rs.length) % rs.length; rs.forEach((f, k) => f.hidden = k !== ri); $$("button", rp).forEach((b, k) => b.setAttribute("aria-current", k === ri)); };
 $$("button", rp).forEach((b, k) => b.onclick = () => showR(k)); $("#rprev").onclick = () => showR(ri - 1); $("#rnext").onclick = () => showR(ri + 1); showR(0);
+
+addEventListener("resize", cf);
