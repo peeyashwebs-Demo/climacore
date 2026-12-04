@@ -191,3 +191,9 @@ a[data-call]{white-space:nowrap}
  .lst.cols{columns:2;column-gap:1.2rem}.pgi img{aspect-ratio:2/1}
  main section p>.btn,.ctaband .btn{display:flex;width:100%;margin:.4rem 0}
 }
+
+/* v13: nav highlight = current page only (CoolNow is no longer permanently blue) */
+#menu a.hl{color:inherit}
+#menu a[aria-current=page],.dd-btn[data-on]{color:var(--cy)}
+.sub a[aria-current=page]{color:var(--cy);background:var(--s2)}
+@media(min-width:1000px){#menu a.hl{color:#fff}#menu>li>a[aria-current=page],.dd-btn[data-on]{color:var(--cy)}}
